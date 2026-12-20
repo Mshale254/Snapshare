@@ -1,4 +1,4 @@
-
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SnapShake — Phone Sender</title>
@@ -199,16 +199,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Living Room MacBook</span>
       </div>
 
-      <!-- Pairing Mode Tabs: Room Code / QR Scan / Link -->
-      <div class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low">
-        <button type="button" data-pair-tab="code" class="pair-tab px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm cursor-pointer">
-          <span data-design-text-token="label-sm">Room code</span>
+      <!-- Pairing Mode Tabs: Room Code / Search / QR / Link -->
+      <div class="grid grid-cols-4 gap-gutter-xs p-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low">
+        <button type="button" data-pair-tab="code" class="pair-tab px-gutter-xs py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm cursor-pointer">
+          <span data-design-text-token="label-sm">Code</span>
         </button>
-        <button type="button" data-pair-tab="qr" class="pair-tab px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm cursor-pointer">
-          <span data-design-text-token="label-sm">Scan QR</span>
+        <button type="button" data-pair-tab="search" class="pair-tab px-gutter-xs py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm cursor-pointer">
+          <span data-design-text-token="label-sm">Search</span>
         </button>
-        <button type="button" data-pair-tab="link" class="pair-tab px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm cursor-pointer">
-          <span data-design-text-token="label-sm">Share link</span>
+        <button type="button" data-pair-tab="qr" class="pair-tab px-gutter-xs py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm cursor-pointer">
+          <span data-design-text-token="label-sm">QR</span>
+        </button>
+        <button type="button" data-pair-tab="link" class="pair-tab px-gutter-xs py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm cursor-pointer">
+          <span data-design-text-token="label-sm">Link</span>
         </button>
       </div>
 
@@ -222,6 +225,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button type="button" id="reconnect-btn" class="px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">
           <span data-design-text-token="label-lg">Link</span>
         </button>
+      </div>
+
+      <!-- Tab Panel: Search Rooms -->
+      <div id="panel-search" hidden class="pair-panel rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Search active rooms</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="mobile-room-search" type="search" placeholder="Room name or 6-digit code..." class="w-full pl-10 pr-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <div id="mobile-room-results" class="flex flex-col gap-gutter-xs">
+          <button type="button" data-room-code="482-910" data-room-name="Living Room MacBook" class="mobile-room-btn w-full text-left rounded border border-light-primary bg-light-surface-container-low p-gutter-sm flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Living Room MacBook</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">482-910 · 2 devices</span>
+            </div>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Linked</span>
+          </button>
+
+          <button type="button" data-room-code="719-304" data-room-name="Studio iPad Pro" class="mobile-room-btn w-full text-left rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm hover:border-light-primary flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Studio iPad Pro</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">719-304 · 3 devices</span>
+            </div>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Join</span>
+          </button>
+
+          <button type="button" data-room-code="205-881" data-room-name="Kitchen TV Display" class="mobile-room-btn w-full text-left rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm hover:border-light-primary flex items-center justify-between gap-gutter-sm cursor-pointer">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Kitchen TV Display</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">205-881 · 1 device</span>
+            </div>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Join</span>
+          </button>
+        </div>
       </div>
 
       <!-- Tab Panel: QR Scan -->
@@ -479,8 +519,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         });
       }
+      // Mobile room search & multi-device room joining
+      const mobileRoomSearch = document.getElementById('mobile-room-search');
+      const mobileRoomBtns = document.querySelectorAll('.mobile-room-btn');
+      const connectionPillText = document.querySelector('#connection-pill span:last-child');
+      const roomCodeInput = document.getElementById('room-code-input');
+
+      if (mobileRoomSearch) {
+        mobileRoomSearch.addEventListener('input', function (e) {
+          const q = e.target.value.trim().toLowerCase();
+          mobileRoomBtns.forEach(function (btn) {
+            const name = (btn.dataset.roomName || '').toLowerCase();
+            const code = (btn.dataset.roomCode || '').toLowerCase();
+            btn.hidden = Boolean(q && !name.includes(q) && !code.includes(q));
+          });
+        });
+      }
+
+      mobileRoomBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const code = btn.dataset.roomCode;
+          const name = btn.dataset.roomName;
+          mobileRoomBtns.forEach(function (b) {
+            b.classList.remove('border-light-primary', 'bg-light-surface-container-low');
+            b.classList.add('border-light-outline-variant', 'bg-light-surface-container-lowest');
+            const badge = b.querySelector('span:last-child');
+            if (badge) badge.textContent = 'Join';
+          });
+          btn.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest');
+          btn.classList.add('border-light-primary', 'bg-light-surface-container-low');
+          const activeBadge = btn.querySelector('span:last-child');
+          if (activeBadge) activeBadge.textContent = 'Linked';
+
+          if (connectionPillText) connectionPillText.textContent = 'Linked · ' + code;
+          if (roomCodeInput) roomCodeInput.value = code;
+          const hostLabel = document.querySelector('section:first-of-type > div:first-child > span');
+          if (hostLabel) hostLabel.textContent = name;
+        });
+      });
     })();
   </script>
 
 
-</body>
+</body></html>
